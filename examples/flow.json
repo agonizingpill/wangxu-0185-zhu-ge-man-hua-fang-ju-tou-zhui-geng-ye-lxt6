@@ -1,0 +1,168 @@
+[
+  {
+    "action": "subscribe",
+    "body": {
+      "sub": "S",
+      "reader": "林",
+      "series": "H",
+      "title": "追风",
+      "pinned": true,
+      "following": true
+    },
+    "expect": {
+      "series": "H"
+    }
+  },
+  {
+    "action": "release",
+    "body": {
+      "chapter": "C1",
+      "series": "H",
+      "episode": 1,
+      "published": 5,
+      "spoiler_after": 1,
+      "cover": "终场",
+      "visible": true
+    },
+    "expect": {
+      "episode": 1
+    }
+  },
+  {
+    "action": "release",
+    "body": {
+      "chapter": "C3",
+      "series": "H",
+      "episode": 3,
+      "published": 7,
+      "spoiler_after": 2,
+      "cover": "约定",
+      "visible": true
+    },
+    "expect": {
+      "episode": 3
+    }
+  },
+  {
+    "action": "refresh",
+    "body": {
+      "shelf": "P",
+      "reader": "林",
+      "tick": 10
+    },
+    "expect": {
+      "entries": [
+        "C1"
+      ],
+      "labels": {
+        "C1": "追风"
+      }
+    }
+  },
+  {
+    "action": "finish",
+    "body": {
+      "sub": "S",
+      "chapter": "C3",
+      "tick": 11
+    },
+    "error": "reading_gap"
+  },
+  {
+    "action": "resume",
+    "body": {
+      "visit": "V",
+      "shelf": "P",
+      "chapter": "C1",
+      "opened": 11
+    },
+    "expect": {
+      "sub": "S"
+    }
+  },
+  {
+    "action": "finish",
+    "body": {
+      "sub": "S",
+      "chapter": "C1",
+      "tick": 12
+    },
+    "expect": {
+      "through": 1
+    }
+  },
+  {
+    "action": "resume",
+    "body": {
+      "visit": "W",
+      "shelf": "P",
+      "chapter": "C1",
+      "opened": 13
+    },
+    "error": "already_read"
+  },
+  {
+    "action": "refresh",
+    "body": {
+      "shelf": "Q",
+      "reader": "林",
+      "tick": 14
+    },
+    "expect": {
+      "entries": []
+    }
+  },
+  {
+    "action": "release",
+    "body": {
+      "chapter": "C2",
+      "series": "H",
+      "episode": 2,
+      "published": 15,
+      "spoiler_after": 1,
+      "cover": "起点",
+      "visible": true
+    },
+    "expect": {
+      "episode": 2
+    }
+  },
+  {
+    "action": "refresh",
+    "body": {
+      "shelf": "R",
+      "reader": "林",
+      "tick": 16
+    },
+    "expect": {
+      "labels": {
+        "C2": "起点"
+      }
+    }
+  },
+  {
+    "action": "release",
+    "body": {
+      "chapter": "C2",
+      "series": "H",
+      "episode": 2,
+      "published": 15,
+      "spoiler_after": 1,
+      "cover": "起点",
+      "visible": false
+    },
+    "expect": {
+      "visible": false
+    }
+  },
+  {
+    "action": "resume",
+    "body": {
+      "visit": "Z",
+      "shelf": "R",
+      "chapter": "C2",
+      "opened": 17
+    },
+    "error": "entry_gone"
+  }
+]
